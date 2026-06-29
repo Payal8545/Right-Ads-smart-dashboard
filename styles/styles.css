@@ -1,0 +1,510 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg-app: linear-gradient(135deg, #f5f4f0 0%, #eae7e1 100%);
+    --surface-glass: #ffffff; /* Solid white for visual separation */
+    --border-glass: rgba(0, 0, 0, 0.08);
+    --border-glass-hover: rgba(15, 118, 110, 0.35);
+    --accent-primary: #0f766e; /* Deep Teal */
+    --accent-secondary: #0d5e57;
+    --text-primary: #0f172a; /* Slate 900 */
+    --text-secondary: #334155; /* Slate 700 */
+    --text-muted: #475569; /* Slate 600 */
+    --card-shadow: 0 6px 20px 0 rgba(0, 0, 0, 0.03);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ---------- Global Reset & App Base ---------- */
+html, body, [class*="css"] {
+    font-family: var(--font-sans);
+}
+
+.stApp {
+    background: var(--bg-app) !important;
+    background-attachment: fixed !important;
+}
+
+/* Hide default streamlit headers/footers */
+#MainMenu, footer, header {
+    visibility: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.03);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(15, 118, 110, 0.2);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 118, 110, 0.35);
+}
+
+/* ---------- Text Visibility (Light Theme Contrast) ---------- */
+.stApp, 
+.stApp p,
+.stApp label, 
+.stApp h1, 
+.stApp h2, 
+.stApp h3, 
+.stApp h4, 
+.stApp h5, 
+.stApp h6 {
+    color: var(--text-primary) !important;
+}
+
+/* Sidebar Text Color controls */
+[data-testid="stSidebar"] * {
+    color: var(--text-secondary) !important;
+}
+[data-testid="stSidebar"] h1, 
+[data-testid="stSidebar"] h2, 
+[data-testid="stSidebar"] h3, 
+[data-testid="stSidebar"] h4,
+[data-testid="stSidebar"] label {
+    color: var(--text-primary) !important;
+}
+
+/* Dropdown list items text contrast */
+div[data-baseweb="select"] *, 
+ul[role="listbox"] * {
+    color: var(--text-primary) !important;
+}
+
+/* ---------- Typography & Headers ---------- */
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.sub-title {
+    font-size: 0.95rem;
+    color: var(--text-secondary) !important;
+    margin-bottom: 2rem;
+}
+
+/* ---------- Glassmorphic Section Headers ---------- */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2rem 0 1.2rem 0;
+}
+
+.section-title {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-glass) 0%, transparent 100%);
+}
+
+/* ---------- KPI Grid & Cards (Dark Cards on Light Background) ---------- */
+.kpi-container {
+    background: linear-gradient(135deg, #0f766e 0%, #0a4f4a 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 8px 25px rgba(15, 118, 110, 0.12) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-container:hover {
+    transform: translateY(-4px);
+    border-color: #14b8a6 !important;
+    box-shadow: 0 12px 30px rgba(15, 118, 110, 0.25) !important;
+}
+
+.kpi-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #14b8a6, #2dd4bf);
+    opacity: 0.9;
+}
+
+.kpi-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #ccfbf1 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+}
+
+.kpi-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff !important;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+}
+
+.kpi-trend {
+    font-size: 0.78rem;
+    color: #a5f3fc !important;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Status Specific KPI card indicator strips */
+.kpi-card-complete::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.kpi-card-followup::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.kpi-card-notinterested::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+.kpi-card-waiting::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.kpi-card-meeting::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+
+/* ---------- Chart Container (Solid White Cards with Border) ---------- */
+.chart-container {
+    background: var(--surface-glass) !important;
+    border: 2px solid rgba(15, 118, 110, 0.15) !important;
+    border-radius: 16px;
+    padding: 1.6rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02) !important;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+    box-shadow: 0 12px 28px rgba(15, 118, 110, 0.08) !important;
+    border-color: rgba(15, 118, 110, 0.3) !important;
+}
+
+/* ---------- Tabs Styling ---------- */
+.stTabs [data-baseweb="tab-list"] {
+    background: rgba(0, 0, 0, 0.02) !important;
+    border-radius: 10px !important;
+    padding: 5px !important;
+    border: 1px solid var(--border-glass) !important;
+    gap: 6px !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 6px !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 8px 18px !important;
+    background-color: transparent !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, #115e59 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2) !important;
+}
+
+/* ---------- Inputs & Control Elements ---------- */
+.stTextInput input, .stSelectbox > div > div, .stMultiSelect > div > div {
+    background-color: #ffffff !important;
+    color: var(--text-primary) !important;
+    border: 1px solid rgba(15, 118, 110, 0.18) !important;
+    border-radius: 8px !important;
+    font-size: 0.85rem !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTextInput input:focus, .stSelectbox > div > div:focus-within {
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15) !important;
+}
+
+/* ---------- Buttons & Exporters ---------- */
+.stButton button, .stDownloadButton button {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, #115e59 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    padding: 10px 20px !important;
+    box-shadow: 0 4px 14px 0 rgba(15, 118, 110, 0.15) !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer !important;
+    width: 100%;
+}
+
+.stButton button:hover, .stDownloadButton button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px 0 rgba(15, 118, 110, 0.25) !important;
+    filter: brightness(1.05);
+}
+
+/* ---------- Dataframe Styles ---------- */
+[data-testid="stDataFrame"] {
+    background: var(--surface-glass) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 12px !important;
+}
+
+/* ---------- Lead Cards (List layout) ---------- */
+.lead-card {
+    background: var(--surface-glass) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.2s ease;
+}
+
+.lead-card:hover {
+    border-color: var(--border-glass) !important;
+    background: rgba(0, 0, 0, 0.01) !important;
+}
+
+.lead-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, #115e59 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #ffffff !important;
+    flex-shrink: 0;
+}
+
+.lead-info {
+    flex: 1;
+}
+
+.lead-title {
+    font-weight: 600;
+    color: var(--text-primary) !important;
+    font-size: 0.9rem;
+}
+
+.lead-subtitle {
+    font-size: 0.78rem;
+    color: var(--text-secondary) !important;
+}
+
+/* Custom Status Badge */
+.status-pill {
+    padding: 3px 8px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ---------- Screen 1 Upload Card Overrides ---------- */
+[data-testid="stFileUploader"] {
+    background: linear-gradient(135deg, #0f2d2a 0%, #0d1e1c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    padding: 2.5rem !important;
+    box-shadow: 0 15px 35px rgba(10, 46, 43, 0.25) !important;
+    margin-top: 1rem !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: rgba(20, 184, 166, 0.3) !important;
+    box-shadow: 0 20px 45px rgba(10, 46, 43, 0.35) !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 2px dashed rgba(255, 255, 255, 0.15) !important;
+    border-radius: 12px !important;
+    padding: 2.5rem 1.5rem !important;
+    transition: all 0.3s ease !important;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    border-color: #14b8a6 !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Ensure all text inside the file uploader is light/white for contrast */
+[data-testid="stFileUploader"] * {
+    color: #ffffff !important;
+}
+
+/* Sub-labels and small instructions inside dropzone */
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] p,
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzone"] small {
+    color: #ccfbf1 !important; /* light mint teal */
+}
+
+/* Browse files button inside uploader */
+[data-testid="stFileUploader"] button {
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 8px 20px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25) !important;
+    transition: all 0.2s ease !important;
+}
+
+[data-testid="stFileUploader"] button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(20, 184, 166, 0.4) !important;
+}
+
+/* ---------- Custom Upload Header & Container ---------- */
+.upload-container {
+    text-align: center;
+    margin-top: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.upload-icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 0 15px rgba(15, 118, 110, 0.25));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+.upload-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+}
+
+.upload-subtitle {
+    color: #475569 !important;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Custom Mapping Card (CSS :has Selector for Streamlit Column nesting) ---------- */
+.stApp:has(.mapping-header) [data-testid="column"]:has([data-testid="stSelectbox"]) {
+    background: linear-gradient(135deg, #0f2d2a 0%, #0d1e1c 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    padding: 2.5rem !important;
+    box-shadow: 0 15px 35px rgba(10, 46, 43, 0.2) !important;
+    margin-bottom: 2rem !important;
+}
+
+/* Ensure all text/labels inside the mapping column are light/white */
+.stApp:has(.mapping-header) [data-testid="column"]:has([data-testid="stSelectbox"]) label,
+.stApp:has(.mapping-header) [data-testid="column"]:has([data-testid="stSelectbox"]) p,
+.stApp:has(.mapping-header) [data-testid="column"]:has([data-testid="stSelectbox"]) span,
+.stApp:has(.mapping-header) [data-testid="column"]:has([data-testid="stSelectbox"]) [data-testid="stWidgetLabel"] p {
+    color: #ffffff !important;
+}
+
+/* ---------- Custom Expander ---------- */
+[data-testid="stExpander"] {
+    background-color: rgba(255, 255, 255, 0.4) !important;
+    border: 1px solid rgba(15, 118, 110, 0.12) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01) !important;
+    margin-bottom: 1.5rem !important;
+}
+
+[data-testid="stExpander"] details {
+    border: none !important;
+}
+
+[data-testid="stExpander"] summary {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 600 !important;
+    color: #0f766e !important;
+}
+
+.pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #0f766e;
+    box-shadow: 0 0 8px #0f766e;
+    animation: pulse 2s infinite;
+    margin-right: 8px;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(15, 118, 110, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+    }
+}
+
+/* ---------- Custom Status Filter (Not White) ---------- */
+.status-filter-wrapper div[data-baseweb="select"] {
+    background: linear-gradient(135deg, #0f766e 0%, #0d5e57 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15) !important;
+    transition: all 0.2s ease !important;
+}
+
+.status-filter-wrapper div[data-baseweb="select"]:hover {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25) !important;
+}
+
+.status-filter-wrapper div[data-baseweb="select"] * {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+.status-filter-wrapper [data-testid="stWidgetLabel"] p {
+    color: #0f766e !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
